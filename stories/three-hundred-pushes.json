@@ -1,13 +1,13 @@
 {
-  "title": "Three hundred pushes a day finally killed PR checks",
+  "title": "At $380 a month, Jan stopped running CI on every pull request",
   "amount": "$380",
   "author": "Jan Wilmake",
   "source": "X",
   "url": "https://x.com/janwilmake/status/2105944817884709178",
   "date": "2026-10-02",
-  "summary": "Jan’s GitHub CI spend went from zero to $380 a month. October was heading for $800.",
+  "summary": "His agents pushed 300 times a day. With the next bill heading for $800, Jan moved the full test suite to nightly runs and release PRs.",
   "body": [
-    "Coding agents were pushing around 300 times a day. Since August, the test suite had grown to five times its original size. Every push now carried a much bigger test run.",
-    "Jan stopped running CI on ordinary pull requests. The development branch built and deployed to staging, and the full suite moved to nightly runs and release pull requests."
+    "The test suite had grown fivefold since August. Jan was paying to run it every time an agent pushed, even when the change was still a work in progress.",
+    "After the switch, pushes to the development branch still built the app and deployed it to staging. A developer could now try a change there without waiting for the whole suite."
   ]
 }

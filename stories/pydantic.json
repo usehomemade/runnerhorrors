@@ -1,13 +1,13 @@
 {
-  "title": "Same team, five times as many pull requests",
+  "title": "Pydantic’s monthly CI bill jumped from $3,990 to $18,200",
   "amount": "$18,200",
   "author": "Pydantic",
   "source": "Engineering blog",
   "url": "https://pydantic.dev/articles/ai-oh-my-ci",
   "date": "2026-10-16",
-  "summary": "Pydantic’s CI bill climbed from $3,990 in June to $18,200 in August. The team hadn’t grown.",
+  "summary": "The Logfire team merged 2,032 pull requests in a month. A year earlier, the same number of engineers had merged 365.",
   "body": [
-    "As the team adopted AI tools, Logfire went from 365 merged pull requests in a 30-day stretch to 2,032 in the comparable period a year later. In August alone, CI consumed more than 1.2 million runner minutes.",
+    "In May, Pydantic ran its main CI workflow 4,194 times. By August 30, it had run 20,659 times that month. That added up to more than 1.2 million runner minutes.",
     "Pydantic switched to runners in its own AWS account. In September, usage rose to 1.6 million minutes while the bill fell to $5,700."
   ]
 }

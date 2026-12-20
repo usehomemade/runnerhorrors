@@ -1,6 +1,6 @@
 # [Runner Horrors](https://runnerhorrors.com)
 
-A collection of CI runner bills that caught developers by surprise. Curated by [Homemade](https://homemade.dev).
+A collection of CI runner bills that caught developers by surprise. Made by [Tunç](https://x.com/tunctn_).
 
 ## Submit your horror story
 
@@ -24,7 +24,7 @@ npm run build
 python3 -m http.server 4173 --directory dist
 ```
 
-Open [localhost:4173](http://localhost:4173). The static build includes one page and one 1200 × 630 social image per story, plus the index, sitemap and robots file.
+Open [localhost:4173](http://localhost:4173). The static build includes one page and one 1200 × 630 social image per story, plus the index, RSS feed, sitemap and robots file.
 
 ## Publishing
 

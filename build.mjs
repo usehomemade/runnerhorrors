@@ -102,94 +102,56 @@ export function wrapText(text, maxChars, maxLines) {
   return lines;
 }
 
-// Social card in the site's look: warm near-black, ruled lines, red glow, mono amount.
-// System fonts only. Sizes leave room for wider fallback fonts (DejaVu on Linux).
-export function ogSvg({ amount, title, note }) {
-  const W = 1200;
-  const H = 630;
-  const X = 80;
-  const sans = "Helvetica Neue, Helvetica, Arial, Liberation Sans, DejaVu Sans, sans-serif";
-  const mono = "SF Mono, Menlo, DejaVu Sans Mono, Liberation Mono, monospace";
-  const red = "#ff5b3a";
-  const parts = [
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`,
-    `<title>Runner Horrors</title>`,
-    `<defs><radialGradient id="g" cx="0.12" cy="0" r="0.75"><stop offset="0" stop-color="${red}" stop-opacity="0.2"/><stop offset="1" stop-color="${red}" stop-opacity="0"/></radialGradient></defs>`,
-    `<rect width="${W}" height="${H}" fill="#0c0b0a"/>`,
-    `<rect width="${W}" height="${H}" fill="url(#g)"/>`,
-  ];
-  for (let i = 0; i < 12; i++) {
-    const y = 32 * (i + 1);
-    parts.push(`<rect x="0" y="${y}" width="${W}" height="1" fill="#fff4e6" fill-opacity="${(0.09 * (1 - i / 12)).toFixed(3)}"/>`);
-  }
-  // brand
-  parts.push(
-    `<rect x="${X}" y="62" width="44" height="44" rx="13" fill="${red}" fill-opacity="0.12" stroke="${red}" stroke-opacity="0.45" stroke-width="1.5"/>`,
-    `<circle cx="${X + 22}" cy="84" r="7.5" fill="${red}"/>`,
-    `<text x="${X + 60}" y="95" font-family="${sans}" font-size="30" font-weight="600" fill="#f4efe8">runner<tspan fill="${red}" font-weight="700">horrors</tspan></text>`,
-    `<text x="${W - X}" y="95" text-anchor="end" font-family="${sans}" font-size="24" fill="#a59d93">runnerhorrors.com</text>`,
-  );
-  let y = 190;
-  if (amount) {
-    const a = String(amount);
-    const size = Math.min(132, Math.floor((W - 2 * X) / (a.length * 0.62)));
-    y += size * 0.78;
-    parts.push(
-      `<text x="${X - 4}" y="${y}" font-family="${mono}" font-size="${size}" font-weight="700" letter-spacing="-3" fill="${red}">${escapeXml(a)}</text>`,
-    );
-    y += 58;
-    if (note) {
-      parts.push(`<text x="${X}" y="${y}" font-family="${sans}" font-size="26" fill="#a59d93">${escapeXml(note)}</text>`);
-    }
-    y += 76;
-  } else {
-    y += 60;
-  }
-  const titleSize = amount ? 50 : 68;
-  const maxLines = amount ? 3 : 4;
-  const lines = wrapText(title, amount ? 34 : 26, maxLines);
-  const lead = Math.round(titleSize * 1.18);
-  const room = Math.max(1, Math.floor((H - 70 - y) / lead) + 1);
-  lines.slice(0, room).forEach((l, i) => {
-    parts.push(
-      `<text x="${X}" y="${y + i * lead}" font-family="${sans}" font-size="${titleSize}" font-weight="700" letter-spacing="-1" fill="#f4efe8">${escapeXml(l)}</text>`,
-    );
-  });
-  parts.push(
-    `<rect x="0" y="${H - 6}" width="${W}" height="6" fill="${red}"/>`,
-    `</svg>`,
-  );
-  return parts.join("");
+// Reserve the left half for the same illustration readers see on the homepage.
+export function ogSvg({ title, amount }) {
+  const lines = wrapText(title, 21, 5);
+  const y = 282 - (lines.length - 1) * 31;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+    <title>Runner Horrors · ${escapeXml(title)} ${escapeXml(amount || "")}</title>
+    <rect width="1200" height="630" fill="#0e0e0e"/>
+    <g font-family="Helvetica Neue,Arial,sans-serif">
+      ${lines.map((line,i) => `<text x="605" y="${y + 62*i}" fill="#f8f8f8" font-weight="700" font-size="52" letter-spacing="-1">${escapeXml(line)}</text>`).join("")}
+      <text x="605" y="${y + lines.length*62 + 12}" fill="#ffbf65" font-size="30">runnerhorrors.com</text>
+    </g>
+  </svg>`;
 }
 
-// Same floor sum as site.mjs: amounts are minimum reported charges.
-function homeOg(stories) {
-  const total = Math.floor(
-    stories.reduce((n, s) => n + (Number(String(s.amount).replace(/[^0-9.]/g, "")) || 0), 0),
-  );
-  return ogSvg({
-    amount: `$${total.toLocaleString("en-US")}+`,
-    note: `Reported CI charges across ${stories.length} stories, before credits`,
-    title: "The CI bill nobody saw coming.",
-  });
+async function renderOg(svg, file, logo) {
+  const card = sharp(Buffer.from(svg));
+  if (logo) card.composite([{ input: logo, left: 48, top: 145 }]);
+  await card.png().toFile(file);
 }
 
-export async function renderOg(svg, file) {
-  await sharp(Buffer.from(svg)).png().toFile(file);
+function permalink(s) {
+  return `${SITE_URL}/stories/${s.slug}/`;
 }
 
+// Source dates describe the original posts, not the last update of these pages.
 export function sitemapXml(stories) {
-  const urls = [
-    { loc: `${SITE_URL}/`, lastmod: stories[0] && dateKey(stories[0].date) },
-    ...stories.map((s) => ({ loc: `${SITE_URL}/stories/${s.slug}/`, lastmod: dateKey(s.date) })),
-  ];
-  const body = urls
-    .map(
-      (u) =>
-        `  <url><loc>${escapeXml(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ""}</url>`,
-    )
-    .join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+  const links = [SITE_URL + "/", ...stories.map(permalink)];
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${links.map(url => `  <url><loc>${escapeXml(url)}</loc></url>`).join("\n")}
+</urlset>\n`;
+}
+
+export function rssXml(stories) {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Runner Horrors</title>
+  <link>${SITE_URL}/</link>
+  <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml"/>
+  <description>Real stories of runaway CI bills, collected by Tunç.</description>
+  <language>en</language>
+${stories.map(s => `  <item>
+    <title>${escapeXml(s.title)}</title>
+    <link>${permalink(s)}</link>
+    <guid isPermaLink="true">${permalink(s)}</guid>
+    <description>${escapeXml(s.summary)}</description>
+  </item>`).join("\n")}
+</channel>
+</rss>\n`;
 }
 
 export function robotsTxt() {
@@ -231,7 +193,9 @@ export async function build({
 
   await writeFile(path.join(out, "index.html"), assertHtml(await site.home(stories), "home()"));
   await mkdir(path.join(out, "og"), { recursive: true });
-  await renderOg(homeOg(stories), path.join(out, "og", "home.png"));
+  const mascot = path.join(publicDir, "runner.webp");
+  const logo = await exists(mascot) ? await sharp(mascot).resize(510, 340).png().toBuffer() : null;
+  await renderOg(ogSvg({title: "Runner Horrors"}), path.join(out, "og", "home.png"), logo);
 
   for (const item of stories) {
     const dir = path.join(out, "stories", item.slug);
@@ -241,12 +205,13 @@ export async function build({
       assertHtml(await site.story(item, stories), `story(${item.slug})`),
     );
     await renderOg(
-      ogSvg({ ...item, note: "Reported charge before credits" }),
-      path.join(out, "og", `${item.slug}.png`),
+      ogSvg(item),
+      path.join(out, "og", `${item.slug}.png`), logo,
     );
   }
 
   await writeFile(path.join(out, "sitemap.xml"), sitemapXml(stories));
+  await writeFile(path.join(out, "rss.xml"), rssXml(stories));
   await writeFile(path.join(out, "robots.txt"), robotsTxt());
   return { stories, out };
 }

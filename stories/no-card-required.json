@@ -1,11 +1,11 @@
 {
-  "title": "The free trial ended with an overdue invoice",
+  "title": "A free trial, no credit card and a $1,081.45 invoice",
   "amount": "$1,081.45",
   "author": "Allen Pike",
   "source": "Forestwalk",
   "url": "https://forestwalk.ai/blog/surprise-blacksmith-costs/",
   "date": "2026-06-08",
-  "summary": "Forestwalk tried Blacksmith runners without a credit card. The team assumed builds would stop when the free minutes ran out.",
+  "summary": "Forestwalk expected Blacksmith to stop the builds when the free minutes ran out. Instead, the team got an overdue notice.",
   "body": [
     "An email warned that they had used 80% of their minutes and asked for a card to keep things running. When a $500.60 usage email arrived, they wondered if it showed what the trial would have cost.",
     "Then came an invoice for $1,081.45 and, two days later, an overdue notice. After Allen published the story, Blacksmith offered to credit the overage."

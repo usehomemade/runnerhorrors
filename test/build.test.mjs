@@ -83,7 +83,9 @@ test("builds pages, sitemap, robots, og images and copies public/", async (t) =>
   for (const s of stories) {
     assert.ok(sitemap.includes(`<loc>https://runnerhorrors.com/stories/${s.slug}/</loc>`));
   }
-  assert.match(sitemap, /<lastmod>2023-01-01<\/lastmod>/);
+  const feed = await readFile(path.join(out, "rss.xml"), "utf8");
+  assert.equal(feed.match(/<item>/g).length, stories.length);
+  for (const story of stories) assert.ok(feed.includes(`<link>https://runnerhorrors.com/stories/${story.slug}/</link>`));
 
   const robots = await readFile(path.join(out, "robots.txt"), "utf8");
   assert.match(robots, /Sitemap: https:\/\/runnerhorrors\.com\/sitemap\.xml/);
@@ -167,4 +169,24 @@ test("real site builds (npm run build output)", { skip: !hasReal && "site.mjs or
   await assertPng(path.join(out, "og", "home.png"));
   assert.ok(existsSync(path.join(out, "sitemap.xml")));
   assert.ok(existsSync(path.join(out, "robots.txt")));
+});
+
+test("every page links to the feed and credits its source", async (t) => {
+  const out = await mkdtemp(path.join(tmpdir(), "runner-pages-"));
+  t.after(() => rm(out, { recursive: true, force: true }));
+  const { stories } = await build({ root: ROOT, out });
+  const index = await readFile(path.join(out, "index.html"), "utf8");
+  assert.ok(index.includes('href="https://homemade.dev"'));
+  for (const story of stories) {
+    const page = await readFile(path.join(out, "stories", story.slug, "index.html"), "utf8");
+    for (const html of [index, page]) {
+      assert.ok(html.includes('type="application/rss+xml"'));
+      assert.ok(html.includes(escapeXml(story.url)));
+      assert.ok(html.includes('TL;DR'));
+      assert.ok(!html.includes("<footer"));
+      JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
+    }
+    const screenshot = "/sources/" + story.slug + ".png";
+    assert.equal(page.includes('src="' + screenshot + '"'), existsSync(path.join(out, screenshot)));
+  }
 });

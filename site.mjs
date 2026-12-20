@@ -1,10 +1,12 @@
-// runnerhorrors.com page templates. No dependencies.
+// runnerhorrors.com page templates. No dependencies beyond Node built-ins.
 // home(stories) and story(item, stories) each return a complete HTML document.
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const SITE = 'https://runnerhorrors.com';
 const NAME = 'Runner Horrors';
-const TAGLINE = 'Real stories of runaway GitHub Actions bills and expensive CI runners.';
-const AMOUNT_NOTE = 'Reported charge before credits';
+const CURATOR = { '@type': 'Person', name: 'Tunç', url: 'https://x.com/tunctn_' };
 const X_URL = 'https://x.com/tunctn_';
 const PR_URL = 'https://github.com/usehomemade/runnerhorrors/new/main/stories';
 const HOMEMADE = 'https://homemade.dev';
@@ -33,20 +35,20 @@ export function totals(stories) {
 
 const byDate = (list) => [...(list || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
-function head({ title, description, path, og, imageAlt, type = 'website', extra = '' }) {
-  const url = SITE + path;
+function head({ title, description, path: pagePath, og, imageAlt, type = 'website', extra = '', script = false }) {
+  const url = SITE + pagePath;
   const img = `${SITE}/og/${og}.png`;
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
+<link rel="alternate" type="application/rss+xml" title="Runner Horrors" href="${SITE}/rss.xml">
 <link rel="canonical" href="${esc(url)}">
-<meta name="theme-color" content="#0c0b0a" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)">
-<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#111111">
+<meta name="color-scheme" content="dark">
 <meta property="og:site_name" content="${NAME}">
 <meta property="og:type" content="${type}">
 <meta property="og:title" content="${esc(title)}">
@@ -61,60 +63,21 @@ function head({ title, description, path, og, imageAlt, type = 'website', extra 
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${esc(img)}">
 <meta name="twitter:image:alt" content="${esc(imageAlt)}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
 <link rel="stylesheet" href="/styles.css">
-${extra}<script src="/app.js" defer></script>
-</head>`;
+${extra}${script ? '<script src="/app.js" defer></script>\n' : ''}</head>`;
 }
 
-const logo = `<a class="brand" href="/" aria-label="${NAME} home">
-  <span class="brand-mark" aria-hidden="true"><span></span></span>
-  <span class="brand-name">runner<b>horrors</b></span>
-</a>`;
-
-function topbar() {
-  return `<header class="topbar">
-  <div class="wrap topbar-in">
-    ${logo}
-    <a class="btn btn-ghost" href="#submit"><span class="wide">Submit your horror story</span><span class="narrow">Submit a story</span></a>
-  </div>
-</header>`;
+function source(s) {
+  return `<p class="meta">${esc(s.author)} · <time datetime="${esc(s.date)}">${fmtDate(s.date)}</time> · <a href="${esc(safeUrl(s.url))}">Original post on ${esc(s.source)} ↗</a></p>`;
 }
 
-function submitBlock() {
-  return `<section class="submit" id="submit" aria-labelledby="submit-h">
-  <div class="submit-in">
-    <h2 id="submit-h">Submit your horror story</h2>
-    <p>Got a CI bill that ruined your week? Open a pull request with the story and a link to the original post, issue or invoice thread so readers can check it.</p>
-    <div class="submit-actions">
-      <a class="btn btn-primary" href="${PR_URL}" rel="noopener">Open a pull request</a>
-      <a class="btn btn-ghost" href="${X_URL}" rel="noopener">Send it on X</a>
-    </div>
-  </div>
-</section>`;
-}
-
-function footer() {
-  return `<footer class="footer">
-  <div class="wrap footer-in">
-    <p>Curated by <a href="${HOMEMADE}">Homemade</a>. Stories belong to their authors and every entry links to its source.</p>
-    <p class="footer-links"><a href="${PR_URL}" rel="noopener">Submit your horror story</a><a href="${X_URL}" rel="noopener">@tunctn_ on X</a></p>
-  </div>
-</footer>`;
-}
-
-function row(s) {
-  return `<li class="row">
-  <a class="row-link" href="${slugPath(s)}">
-    <time class="row-date" datetime="${esc(s.date)}">${fmtDate(s.date)}</time>
-    <span class="row-main">
-      <span class="row-title">${esc(s.title)}</span>
-      <span class="row-summary">${esc(s.summary)}</span>
-      <span class="row-meta">${esc(s.author)} <span aria-hidden="true">·</span> ${esc(s.source)}</span>
-    </span>
-    <span class="row-amount"><span class="amt" title="${AMOUNT_NOTE}">${esc(s.amount)}</span></span>
-  </a>
-</li>`;
+function item(s) {
+  return `<li>
+    <h2><a href="${slugPath(s)}">${esc(s.title)}</a></h2>
+    <p><b>TL;DR</b> ${esc(s.summary)}</p>
+    ${source(s)}
+  </li>`;
 }
 
 export function home(stories) {
@@ -128,7 +91,7 @@ export function home(stories) {
     description: desc,
     url: SITE + '/',
     image: `${SITE}/og/home.png`,
-    publisher: { '@type': 'Organization', name: 'Homemade', url: HOMEMADE },
+    publisher: CURATOR,
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: list.length,
@@ -146,67 +109,67 @@ export function home(stories) {
     description: desc,
     path: '/',
     og: 'home',
-    imageAlt: `Runner Horrors. ${t.label} in reported CI charges across ${t.count} stories.`,
+    imageAlt: "Runner Horrors. A skeleton running with a laptop and a long receipt.",
     extra: `<script type="application/ld+json">${ld}</script>\n`,
   })}
-<body class="home">
-${topbar()}
+<body>
 <main>
-  <section class="hero wrap">
-    <h1>The CI bill nobody saw coming.</h1>
-    <p class="lede">${esc(TAGLINE)} Curated by <a href="${HOMEMADE}">Homemade</a>.</p>
-    <dl class="meter" aria-label="Collection totals">
-      <div class="meter-cell meter-total">
-        <dt>Reported charges before credits</dt>
-        <dd><span class="counter" data-count="${t.total}" data-suffix="+">${esc(t.label)}</span></dd>
-      </div>
-      <div class="meter-cell">
-        <dt>Stories</dt>
-        <dd>${t.count}</dd>
-      </div>
-    </dl>
-  </section>
-  <section class="wrap" aria-labelledby="list-h">
-    <h2 id="list-h" class="sr-only">All stories, newest first</h2>
-    <ol class="rows">
-${list.map(row).join('\n')}
-    </ol>
-  </section>
-  <div class="wrap">${submitBlock()}</div>
+<header>
+  <img src="/runner.webp" width="900" height="600" alt="A skeleton sprinting with a laptop and a long receipt">
+  <div>
+    <h1>Runner Horrors</h1>
+    <p>Real stories from developers who got a nasty surprise on their CI bill.</p>
+    <p>Made by <a href="${X_URL}">Tunç</a>, who also builds <a href="${HOMEMADE}">Homemade</a>, <a href="https://smilecv.com">SmileCV</a>, <a href="https://progressplus.app">Progress+</a> and <a href="https://ghosthand.homemade.dev">Ghosthand</a>.</p>
+    <p><strong>Got a horror story?</strong><br>
+    <a href="${X_URL}">Message me on X</a> or <a href="${PR_URL}">open a PR</a>.</p>
+    <a class="meta" href="/rss.xml">RSS</a>
+  </div>
+</header>
+<ol class="list">
+${list.map(item).join('\n')}
+</ol>
+
 </main>
-${footer()}
 </body>
 </html>
 `;
 }
 
-function shareBar(s, url) {
-  const text = `${s.title} (${s.amount})`;
-  const enc = encodeURIComponent;
-  return `<div class="share" aria-label="Share this story">
-  <button class="btn btn-primary share-native" type="button" data-share data-url="${esc(url)}" data-title="${esc(text)}" hidden>Share</button>
-  <button class="btn btn-ghost" type="button" data-copy="${esc(url)}"><span class="copy-label">Copy link</span></button>
-  <a class="btn btn-ghost" href="https://x.com/intent/post?text=${esc(enc(text))}&amp;url=${esc(enc(url))}" rel="noopener" target="_blank">Post on X</a>
-  <a class="btn btn-ghost" href="https://bsky.app/intent/compose?text=${esc(enc(text + ' ' + url))}" rel="noopener" target="_blank">Bluesky</a>
-  <a class="btn btn-ghost" href="https://www.linkedin.com/sharing/share-offsite/?url=${esc(enc(url))}" rel="noopener" target="_blank">LinkedIn</a>
-  <a class="btn btn-ghost" href="https://news.ycombinator.com/submitlink?u=${esc(enc(url))}&amp;t=${esc(enc(s.title))}" rel="noopener" target="_blank">Hacker News</a>
-</div>`;
+// Original post screenshot, captured into public/sources/{slug}.png.
+const SOURCES_DIR = fileURLToPath(new URL('./public/sources/', import.meta.url));
+function pngSize(file) {
+  try {
+    const b = readFileSync(file);
+    if (b.length > 24 && b.toString('ascii', 12, 16) === 'IHDR') return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+  } catch {}
+  return null;
+}
+function screenshot(s, src) {
+  const slug = String(s.slug || '');
+  if (!/^[a-z0-9-]+$/.test(slug)) return '';
+  const file = path.join(SOURCES_DIR, `${slug}.png`);
+  if (!existsSync(file)) return '';
+  const size = pngSize(file);
+  const img = `/sources/${slug}.png`;
+  const alt = `Screenshot of the original ${s.source} post by ${s.author}: ${s.title}`;
+  return `<figure>
+  <a href="${img}"><img src="${img}" alt="${esc(alt)}"${size ? ` width="${size.w}" height="${size.h}"` : ''} decoding="async"></a>
+  <figcaption>Screenshot from <a href="${esc(src)}">${esc(s.author)} on ${esc(s.source)}</a></figcaption>
+</figure>`;
 }
 
-export function story(item, stories) {
-  const s = item || {};
-  const path = slugPath(s);
-  const url = SITE + path;
+export function story(itemIn) {
+  const s = itemIn || {};
+  const pagePath = slugPath(s);
+  const url = SITE + pagePath;
   const src = safeUrl(s.url);
-  const others = byDate(stories).filter((o) => o.slug !== s.slug);
-  const more = others.slice(0, 3);
   const body = (Array.isArray(s.body) ? s.body : [s.body]).filter(Boolean);
   const ld = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: s.title,
     description: s.summary,
-    author: { '@type': 'Organization', name: 'Homemade', url: HOMEMADE },
+    author: CURATOR,
     url,
     mainEntityOfPage: url,
     image: `${SITE}/og/${s.slug}.png`,
@@ -217,54 +180,31 @@ export function story(item, stories) {
       datePublished: s.date,
       provider: s.source,
     },
-    publisher: { '@type': 'Organization', name: 'Homemade', url: HOMEMADE },
+    publisher: CURATOR,
   }).replace(/</g, '\\u003c');
   return `${head({
-    title: `${s.title} (${s.amount}) · ${NAME}`,
+    title: `${s.title} · ${NAME}`,
     description: s.summary,
-    path,
+    path: pagePath,
     og: encodeURIComponent(String(s.slug || '')),
-    imageAlt: `${s.amount} reported charge. ${s.title}`,
+    imageAlt: `${s.title}. A skeleton running with a laptop.`,
     type: 'article',
     extra: `<script type="application/ld+json">${ld}</script>\n`,
+    script: true,
   })}
-<body class="story">
-${topbar()}
-<main class="wrap">
-  <nav class="crumb"><a href="/">← All stories</a></nav>
-  <article class="article">
-    <header class="article-head">
-      <p class="bill"><span class="bill-amt">${esc(s.amount)}</span><span class="bill-note">${AMOUNT_NOTE}</span></p>
-      <h1>${esc(s.title)}</h1>
-      <p class="article-summary">${esc(s.summary)}</p>
-      <dl class="facts">
-        <div><dt>Told by</dt><dd>${esc(s.author)}</dd></div>
-        <div><dt>Posted on</dt><dd>${esc(s.source)}</dd></div>
-        <div><dt>Originally posted</dt><dd><time datetime="${esc(s.date)}">${fmtDate(s.date)}</time></dd></div>
-      </dl>
-    </header>
-    <div class="prose">
-${body.map((p) => `      <p>${esc(p)}</p>`).join('\n')}
-    </div>
-    <a class="source-card" href="${esc(src)}" rel="noopener nofollow" target="_blank">
-      <span class="source-text">
-        <span class="source-title">Read the original on ${esc(s.source)}</span>
-        <span class="source-url">${esc(String(s.url || '').replace(/^https?:\/\//, ''))}</span>
-      </span>
-      <span class="source-arrow" aria-hidden="true">↗</span>
-    </a>
-    ${shareBar(s, url)}
-  </article>
-  ${more.length ? `<section class="more" aria-labelledby="more-h">
-    <h2 id="more-h">More horror stories</h2>
-    <ol class="rows">
-${more.map(row).join('\n')}
-    </ol>
-  </section>` : ''}
-  ${submitBlock()}
+<body>
+<main class="reading">
+<p class="back"><a href="/">← ${NAME}</a></p>
+<article>
+  <h1>${esc(s.title)}</h1>
+  ${source(s)}
+  <p><b>TL;DR</b> ${esc(s.summary)}</p>
+  ${screenshot(s, src)}
+${body.map((p) => `  <p>${esc(p)}</p>`).join('\n')}
+  <p class="actions"><button type="button" data-copy="${esc(url)}" aria-live="polite">Copy link</button> · <a href="https://x.com/intent/post?text=${encodeURIComponent(s.title)}&amp;url=${encodeURIComponent(url)}">Share on X</a></p>
+</article>
+
 </main>
-${footer()}
 </body>
-</html>
-`;
+</html>`;
 }
