@@ -109,11 +109,29 @@ footer a { color: #ece6df; text-decoration-color: #786361 }
 .topics span { color: var(--muted); font-variant-numeric: tabular-nums }
 .archive { padding-bottom: 3rem }
 
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: clamp(16px, 3.8vw, 52px);
+  background: url("/blood.svg") center top / auto 100% repeat-x;
+  pointer-events: none;
+  z-index: 1;
+  mask-image: linear-gradient(to right, black 0, black max(4%, 50% - 440px), transparent max(5%, 50% - 420px), transparent min(95%, 50% + 420px), black min(96%, 50% + 440px));
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: 14px;
+  background: url("/blood.svg") center top / 260px 40px repeat-x;
+  pointer-events: none;
+}
 .blood-drop {
   position: fixed;
-  top: -20px;
+  top: -32px;
   pointer-events: none;
-  width: clamp(6px, .85vw, 11px);
+  width: calc(min(3vw, 18px) * var(--size));
   aspect-ratio: 1 / 1.65;
   border-radius: 50% 50% 48% 48% / 75% 75% 30% 30%;
   background: radial-gradient(ellipse at 32% 65%, #ff6868, #e6141d 18%, #920308 58%, #580004);
@@ -123,11 +141,22 @@ footer a { color: #ece6df; text-decoration-color: #786361 }
   content: "";
   position: absolute;
   bottom: 76%;
-  left: 30%;
-  width: 40%;
-  height: 12vh;
+  left: 25%;
+  width: 50%;
+  height: 30vh;
   background: linear-gradient(transparent, #80000688 70%, #920308);
   clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+}
+.blood-drop::after {
+  content: "";
+  position: absolute;
+  width: 23%;
+  aspect-ratio: 1;
+  top: -65%;
+  left: 91%;
+  border-radius: 50%;
+  background: #c00b12;
+  box-shadow: -0.5em -2em #890209, 0 -3.2em #b40b12;
 }
 @keyframes fall {
   from { transform: translateY(0) }
