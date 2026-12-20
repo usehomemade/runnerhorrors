@@ -1,0 +1,13 @@
+{
+  "title": "The day GitHub Actions cost $400",
+  "amount": "$400",
+  "author": "Mergify",
+  "source": "Engineering blog",
+  "url": "https://mergify.com/blog/vms-or-docker-for-self-hosted-github-actions-runners",
+  "date": "2026-05-13",
+  "summary": "A perfectly ordinary workday cost Mergify $400 in CI. The team ordered three bare-metal servers.",
+  "body": [
+    "On the new machines the test suite took three minutes. Inside a virtual machine it took thirteen. Moving in-house had traded a billing problem for a performance problem.",
+    "The team eventually switched to containers. At around 90 containers per host the machines started swapping and needed a reboot. They settled on 75 per host, enough for 225 concurrent runners."
+  ]
+}

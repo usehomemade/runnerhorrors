@@ -1,0 +1,13 @@
+{
+  "title": "Two web apps and a very busy merge queue",
+  "amount": "$738",
+  "author": "u/CellistOk6782",
+  "source": "Reddit",
+  "url": "https://www.reddit.com/r/ChatGPTCoding/comments/1xd9yqp/github_actions_getting_really_expensive_any/",
+  "date": "2026-10",
+  "summary": "September cost $738. By October the same two private apps were on track for $2,300 to $2,450 in Actions usage.",
+  "body": [
+    "Each change installed dependencies and ran security checks, unit tests and browser tests against a temporary database. The merge queue then tested the change against the latest branch. An update could start the cycle again.",
+    "Coding agents kept the queue busy. The developer traced almost the entire cost to Linux runner time and asked which checks other developers could afford to run on every push."
+  ]
+}

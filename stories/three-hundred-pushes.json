@@ -1,0 +1,13 @@
+{
+  "title": "Three hundred pushes a day finally killed PR checks",
+  "amount": "$380",
+  "author": "Jan Wilmake",
+  "source": "X",
+  "url": "https://x.com/janwilmake/status/2105944817884709178",
+  "date": "2026-10-02",
+  "summary": "Jan’s GitHub CI spend went from zero to $380 a month. October was heading for $800.",
+  "body": [
+    "Coding agents were pushing around 300 times a day. Since August, the test suite had grown to five times its original size. Every push now carried a much bigger test run.",
+    "Jan stopped running CI on ordinary pull requests. The development branch built and deployed to staging, and the full suite moved to nightly runs and release pull requests."
+  ]
+}

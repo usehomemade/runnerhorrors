@@ -1,0 +1,13 @@
+{
+  "title": "The agents had a spending limit. The builds didn’t.",
+  "amount": "$35,000+",
+  "author": "Jim Sproch",
+  "source": "X",
+  "url": "https://x.com/JimSproch/status/2133599570441740781",
+  "date": "2026-12-17",
+  "summary": "Jim budgeted $350 a month for GitHub and AI subscriptions. Then he saw what his hobby projects had spent on CI.",
+  "body": [
+    "Claude Code and Codex worked on his personal repositories for weeks. Each round of changes could start another GitHub Actions build. His flat-rate subscriptions covered the agents while GitHub kept counting runner minutes.",
+    "By the time Jim checked, about $12,000 had hit his card and more than $25,000 was still outstanding. He asked GitHub for a one-time waiver."
+  ]
+}
