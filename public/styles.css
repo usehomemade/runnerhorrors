@@ -96,3 +96,15 @@ footer a { color: #dce1df; text-decoration-color: #656d6a }
 @media (max-width: 710px) {
   footer { max-width: 520px; text-wrap: balance }
 }
+
+.tabs { margin-top: 2rem }
+.tabs a { color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent }
+.tabs a[aria-current], .tabs a:hover { color: var(--ink); border-color: var(--link) }
+.tabs + ol { margin: 0 }
+.tags { display: flex; flex-wrap: wrap; column-gap: 16px; font-size: 13px }
+.tags a { color: var(--muted); line-height: 2.2; text-decoration: none }
+.tags a:hover, .topics a:hover { color: var(--link); text-decoration: underline }
+.topics li { padding: 0 }
+.topics a { display: flex; justify-content: space-between; padding: 14px 0; text-decoration: none }
+.topics span { color: var(--muted); font-variant-numeric: tabular-nums }
+.archive { padding-bottom: 3rem }

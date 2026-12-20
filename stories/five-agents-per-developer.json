@@ -5,6 +5,7 @@
   "source": "Reddit",
   "url": "https://www.reddit.com/r/macosprogramming/comments/1yb8du7/our_monthy_ci_bill_went_from_370_to_2000_but_we/",
   "date": "2026-12",
+  "tags": ["macos", "coding-agents", "github-actions"],
   "summary": "Each developer went from one coding agent to five. Even a missing import could eat up a slot on one of the team’s five macOS runners.",
   "body": [
     "At five pushes per agent per day and roughly fifteen macOS minutes per push, the team estimated 33,000 runner minutes a month. A missing import could send a build straight to failure after a long wait in the queue.",

@@ -5,6 +5,7 @@
   "source": "Skcript",
   "url": "https://www.skcript.com/blog/we-turned-a-spare-macbook-air-into-our-ci",
   "date": "2026-10-28",
+  "tags": ["blacksmith", "self-hosted", "free-minutes"],
   "summary": "Skcript spent $93.25 on hosted runners in 26 days. Keeping caches around between jobs accounted for 83% of it.",
   "body": [
     "The bill tripled when Skcript added tests to every repository. The team moved jobs to a Linux VM on an office MacBook Air with 8 GB of memory.",

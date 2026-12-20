@@ -5,6 +5,7 @@
   "source": "GitHub",
   "url": "https://github.com/orgs/community/discussions/213157",
   "date": "2026-11-14",
+  "tags": ["spending-limits", "github-actions"],
   "summary": "Kenneth missed the checkbox that actually stops jobs. He says he never got an alert.",
   "body": [
     "The budget amount and the instruction to stop jobs were separate controls. Kenneth set the amount to zero and missed the checkbox below it. He says none of the October alerts reached him.",

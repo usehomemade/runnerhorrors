@@ -5,6 +5,7 @@
   "source": "Reddit",
   "url": "https://www.reddit.com/r/ChatGPTCoding/comments/1xd9yqp/github_actions_getting_really_expensive_any/",
   "date": "2026-10",
+  "tags": ["coding-agents", "browser-tests", "github-actions"],
   "summary": "The merge queue ran tests again after each update. With agents pushing changes all day, October’s bill was on track to top $2,300.",
   "body": [
     "Each change installed dependencies and ran security checks, unit tests and browser tests against a temporary database. The merge queue then tested the change against the latest branch. An update could start the cycle again.",

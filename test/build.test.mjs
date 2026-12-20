@@ -13,6 +13,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const story = (over = {}) => ({
   title: "Matrix job ran 4,000 times",
   amount: "$12,400",
+  tags: ["github-actions"],
   author: "Jane Doe",
   source: "Blog",
   url: "https://example.com/post",
@@ -23,6 +24,7 @@ const story = (over = {}) => ({
 });
 
 const FAKE_SITE = `
+export const archive = () => "<html>Tags</html>";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 export const home = (stories) => "<!doctype html><html><body>" + stories.map((s) => '<a href="/stories/' + s.slug + '/">' + esc(s.title) + "</a>").join("") + "</body></html>";
 export const story = (item, stories) => "<!doctype html><html><body><h1>" + esc(item.title) + "</h1>" + item.body.map((p) => "<p>" + esc(p) + "</p>").join("") + "<span>" + stories.length + "</span></body></html>";
@@ -104,6 +106,7 @@ test("rebuild removes stale output", async (t) => {
 test("validation rejects bad stories", async () => {
   const bad = [
     [{ title: "" }, /"title"/],
+    [{ tags: ["../"] }, /"tags"/],
     [{ amount: 5 }, /"amount"/],
     [{ body: [] }, /"body"/],
     [{ body: ["ok", ""] }, /"body"/],
@@ -201,6 +204,29 @@ test("external links and RSS open separately, internal navigation stays in the t
       const separate = /^https?:/.test(href) || href === "/rss.xml";
       assert.equal(tag.includes('target="_blank"'), separate, file + " " + href);
       if (separate) assert.match(tag, /rel="noopener"/);
+    }
+  }
+});
+
+test("every tag archive is linked, canonical, filtered and in the sitemap", async (t) => {
+  const out = await mkdtemp(path.join(tmpdir(), "runner-tags-"));
+  t.after(() => rm(out, { recursive: true, force: true }));
+  const { stories } = await build({ root: ROOT, out });
+  const read = file => readFile(path.join(out, file), "utf8");
+  const sitemap = await read("sitemap.xml");
+  const index = await read("tags/index.html");
+  assert.ok((await read("index.html")).includes('href="/tags/"'));
+  assert.ok(sitemap.includes("<loc>https://runnerhorrors.com/tags/</loc>"));
+  for (const tag of new Set(stories.flatMap(s => s.tags))) {
+    const route = `/tags/${tag}/`;
+    const html = await read(route + "index.html");
+    assert.ok(index.includes(`href="${route}"`));
+    assert.ok(sitemap.includes(`<loc>https://runnerhorrors.com${route}</loc>`));
+    assert.ok(html.includes(`rel="canonical" href="https://runnerhorrors.com${route}"`));
+    for (const s of stories) {
+      const story = `/stories/${s.slug}/`;
+      assert.equal(html.includes(`href="${story}"`), s.tags.includes(tag));
+      assert.equal((await read(story + "index.html")).includes(`href="${route}"`), s.tags.includes(tag));
     }
   }
 });

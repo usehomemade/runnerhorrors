@@ -1,3 +1,4 @@
+import { labels } from './tags.mjs';
 // runnerhorrors.com page templates. No dependencies beyond Node built-ins.
 // home(stories) and story(item, stories) each return a complete HTML document.
 import { existsSync, readFileSync } from 'node:fs';
@@ -79,6 +80,7 @@ function item(s) {
     <h2><a href="${slugPath(s)}">${esc(s.title).replace(/\$[0-9][0-9,.]*/g, match => `<span>${match}</span>`)}</a></h2>
     <p><b>TL;DR</b> ${esc(s.summary)}</p>
     ${source(s)}
+  ${tagLinks(s)}
   </li>`;
 }
 
@@ -135,6 +137,7 @@ export function home(stories) {
     </div>
   </figure>
 </header>
+${tabs(false)}
 <ol class="list">
 ${list.map(item).join('\n')}
 </ol>
@@ -209,6 +212,7 @@ export function story(itemIn) {
 <article>
   <h1>${esc(s.title)}</h1>
   ${source(s)}
+  ${tagLinks(s)}
   <p><b>TL;DR</b> ${esc(s.summary)}</p>
   ${screenshot(s, src)}
 ${body.map((p) => `  <p>${esc(p)}</p>`).join('\n')}
@@ -217,4 +221,35 @@ ${body.map((p) => `  <p>${esc(p)}</p>`).join('\n')}
 </main>
 </body>
 </html>`;
+}
+
+function tabs(tags) {
+  return `<nav class="tabs" aria-label="Browse">
+    <a href="/"${tags ? '' : ' aria-current="page"'}>Stories</a>
+    <a href="/tags/"${tags ? ' aria-current="true"' : ''}>Tags</a>
+  </nav>`;
+}
+
+function tagLinks(s) {
+  return `<div class="tags">${s.tags.map(tag =>
+    `<a href="/tags/${tag}/" rel="tag">#${esc(labels[tag])}</a>`).join(' ')}</div>`;
+}
+
+export function archive(stories, route) {
+  const tag = route.split('/')[2];
+  const title = labels[tag] || 'Tags';
+  const content = tag
+    ? byDate(stories.filter(s => s.tags.includes(tag))).map(item).join('')
+    : Object.entries(labels).sort((a,b) => a[1].localeCompare(b[1])).map(([key,label]) => {
+        const count = stories.filter(s => s.tags.includes(key)).length;
+        return count ? `<li><a href="/tags/${key}/">${esc(label)} <span>${count}</span></a></li>` : '';
+      }).join('');
+  return `${head({title: title + ' · ' + NAME, path: route, og: 'home', imageAlt: NAME,
+    description: tag ? `CI runner billing stories about ${title}, with original posts and screenshots.` : 'Browse CI runner billing stories by topic.'})}
+<body><main class="archive">
+<p class="back"><a href="/">← ${NAME}</a></p>
+<h1>${esc(title)}</h1>
+${tabs(true)}
+<ol class="${tag ? 'list' : 'topics'}">${content}</ol>
+</main></body></html>`;
 }

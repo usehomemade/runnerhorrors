@@ -5,6 +5,7 @@
   "source": "Engineering blog",
   "url": "https://mergify.com/blog/vms-or-docker-for-self-hosted-github-actions-runners",
   "date": "2026-05-13",
+  "tags": ["self-hosted", "github-actions"],
   "summary": "The team bought three servers. A test suite that took three minutes on bare metal took thirteen inside a VM.",
   "body": [
     "On the new machines the test suite took three minutes. Inside a virtual machine it took thirteen. Moving in-house had traded a billing problem for a performance problem.",

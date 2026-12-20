@@ -5,6 +5,7 @@
   "source": "Zenn",
   "url": "https://zenn.dev/unsoluble_sugar/articles/github-actions-e2e-free-tier?locale=en",
   "date": "2026-09-05",
+  "tags": ["browser-tests", "free-minutes", "github-actions"],
   "summary": "A collection of browser games used 2,777 of its 3,000 free minutes in three days. The bill was still $0.",
   "body": [
     "More than 50 pull requests landed over three days. Playwright ran desktop and mobile tests on each PR and again after the merge.",

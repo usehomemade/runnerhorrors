@@ -5,6 +5,7 @@
   "source": "Engineering blog",
   "url": "https://pydantic.dev/articles/ai-oh-my-ci",
   "date": "2026-10-16",
+  "tags": ["coding-agents", "self-hosted"],
   "summary": "The Logfire team merged 2,032 pull requests in a month. A year earlier, the same number of engineers had merged 365.",
   "body": [
     "In May, Pydantic ran its main CI workflow 4,194 times. By August 30, it had run 20,659 times that month. That added up to more than 1.2 million runner minutes.",

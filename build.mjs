@@ -1,3 +1,4 @@
+import { labels, tagPaths } from "./tags.mjs";
 // Static site build: stories/*.json + site.mjs -> dist/
 // Usage: node build.mjs   (or import { build } for tests)
 import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
@@ -23,6 +24,10 @@ export function validateStory(data, file) {
   const errors = [];
   if (!data || typeof data !== "object" || Array.isArray(data)) {
     throw new Error(`${file}: story must be a JSON object`);
+  }
+  if (!Array.isArray(data.tags) || !data.tags.length || new Set(data.tags).size !== data.tags.length ||
+      !data.tags.every(tag => typeof tag === "string" && Object.hasOwn(labels, tag))) {
+    errors.push('"tags" must contain unique tag names from tags.mjs');
   }
   for (const field of STRING_FIELDS) {
     if (typeof data[field] !== "string" || data[field].trim() === "") {
@@ -128,7 +133,7 @@ function permalink(s) {
 
 // Source dates describe the original posts, not the last update of these pages.
 export function sitemapXml(stories) {
-  const links = [SITE_URL + "/", ...stories.map(permalink)];
+  const links = [SITE_URL + "/", ...stories.map(permalink), ...tagPaths(stories).map(p => SITE_URL + p)];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${links.map(url => `  <url><loc>${escapeXml(url)}</loc></url>`).join("\n")}
@@ -218,6 +223,11 @@ export async function build({
     );
   }
 
+  for (const route of tagPaths(stories)) {
+    const dir = path.join(out, route);
+    await mkdir(dir, { recursive: true });
+    await writeFile(path.join(dir, "index.html"), assertHtml(site.archive(stories, route), route));
+  }
   await writeFile(path.join(out, "sitemap.xml"), sitemapXml(stories));
   await writeFile(path.join(out, "rss.xml"), rssXml(stories));
   await writeFile(path.join(out, "robots.txt"), robotsTxt());

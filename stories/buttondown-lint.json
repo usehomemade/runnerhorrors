@@ -5,6 +5,7 @@
   "source": "Applied Cartography",
   "url": "https://www.jmduke.com/posts/how-i-saved-100.html",
   "date": "2026-03-07",
+  "tags": ["blacksmith", "self-hosted"],
   "summary": "Buttondown’s January CI bill hit $300. Checking branch code for lint errors cost more than running the backend tests on main.",
   "body": [
     "Buttondown merged about 20 pull requests a day. Branch lint checks cost $40 in January. Backend tests on main cost $30.",

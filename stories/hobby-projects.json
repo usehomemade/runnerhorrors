@@ -5,6 +5,7 @@
   "source": "X",
   "url": "https://x.com/JimSproch/status/2133599570441740781",
   "date": "2026-12-17",
+  "tags": ["coding-agents", "spending-limits", "github-actions"],
   "summary": "Jim expected to spend $350 a month on his hobby projects. By the time he checked, GitHub had charged his card about $12,000 and he still owed over $25,000.",
   "body": [
     "Jim used Claude Code and Codex on his personal repositories. Both subscriptions had a fixed price. Every time the agents pushed changes, GitHub could start another round of paid builds.",

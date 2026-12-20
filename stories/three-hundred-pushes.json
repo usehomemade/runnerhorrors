@@ -5,6 +5,7 @@
   "source": "X",
   "url": "https://x.com/janwilmake/status/2105944817884709178",
   "date": "2026-10-02",
+  "tags": ["coding-agents", "github-actions"],
   "summary": "His agents pushed 300 times a day. With the next bill heading for $800, Jan moved the full test suite to nightly runs and release PRs.",
   "body": [
     "The test suite had grown fivefold since August. Jan was paying to run it every time an agent pushed, even when the change was still a work in progress.",
