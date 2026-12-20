@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const SITE = 'https://runnerhorrors.com';
-const NAME = 'Runner Horrors';
+const NAME = 'Runner Horrors 🏃‍➡️💀';
 const CURATOR = { '@type': 'Person', name: 'Tunç', url: 'https://x.com/tunctn_' };
 const X_URL = 'https://x.com/tunctn_';
 const PR_URL = 'https://github.com/usehomemade/runnerhorrors/new/main/stories';
@@ -47,7 +47,7 @@ function head({ title, description, path: pagePath, og, imageAlt, type = 'websit
 <meta name="description" content="${esc(description)}">
 <link rel="alternate" type="application/rss+xml" title="Runner Horrors" href="${SITE}/rss.xml">
 <link rel="canonical" href="${esc(url)}">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#100d0d">
 <meta name="color-scheme" content="dark">
 <meta property="og:site_name" content="${NAME}">
 <meta property="og:type" content="${type}">
@@ -89,7 +89,7 @@ export function home(stories) {
   const ld = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: `${NAME}: CI runner billing horror stories`,
+    name: NAME,
     description: desc,
     url: SITE + '/',
     image: `${SITE}/og/home.png`,
@@ -107,18 +107,18 @@ export function home(stories) {
     },
   }).replace(/</g, '\\u003c');
   return `${head({
-    title: `${NAME}: CI runner billing horror stories`,
+    title: NAME,
     description: desc,
     path: '/',
     og: 'home',
-    imageAlt: "Runner Horrors. A kitten typing on a keyboard. I fixed ur typo. That’ll be $2,000.",
+    imageAlt: "Runner Horrors 🏃‍➡️💀. A kitten typing on a keyboard. I fixed ur typo. That’ll be $2,000.",
     extra: `<script type="application/ld+json">${ld}</script>\n`,
   })}
 <body>
 <main>
 <header>
   <div class="intro">
-    <h1>Runner Horrors</h1>
+    <h1>Runner Horrors <span>🏃‍➡️💀</span></h1>
     <p>I collect CI bills that made developers double-check the decimal point.</p>
     <p class="byline">I’m <a href="${X_URL}">Tunç</a>. I build <a href="${HOMEMADE}">Homemade</a>, <a href="https://smilecv.com">SmileCV</a>, <a href="https://progressplus.app">Progress+</a> and <a href="https://ghosthand.homemade.dev">Ghosthand</a>.</p>
     <nav aria-label="Submit a story or subscribe">
@@ -215,9 +215,7 @@ export function story(itemIn) {
 ${body.map((p) => `  <p>${esc(p)}</p>`).join('\n')}
   <p class="actions"><button type="button" data-copy="${esc(url)}" aria-live="polite">Copy link</button> · <a href="https://x.com/intent/post?text=${encodeURIComponent(s.title)}&amp;url=${encodeURIComponent(url)}">Share on X</a></p>
 </article>
-
 </main>
-${credit}
 </body>
 </html>`;
 }

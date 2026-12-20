@@ -8,6 +8,6 @@
   "summary": "Each developer went from one coding agent to five. Even a missing import could eat up a slot on one of the team’s five macOS runners.",
   "body": [
     "At five pushes per agent per day and roughly fifteen macOS minutes per push, the team estimated 33,000 runner minutes a month. A missing import could send a build straight to failure after a long wait in the queue.",
-    "They moved linting, compilation and unit tests onto their Macs. Each agent got its own working directory, and only code that passed locally could be pushed."
+    "They moved linting, compilation and unit tests onto their Macs. Only changes that passed locally went to hosted CI. Two months later, the team said its monthly bill was under $500."
   ]
 }
