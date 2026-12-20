@@ -108,12 +108,12 @@ export function ogSvg({ title, amount }) {
   const y = 282 - (lines.length - 1) * 31;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
     <title>Runner Horrors · ${escapeXml(title)} ${escapeXml(amount || "")}</title>
-    <rect width="1200" height="630" fill="#100d0d"/>
+    <rect width="1200" height="630" fill="#101213"/>
     <g font-family="Helvetica Neue,Arial,sans-serif">
       ${lines.map((line,i) => `<text x="605" y="${y + 62*i}" fill="#f8f8f8" font-weight="700" font-size="49" letter-spacing="-1">${escapeXml(line)}</text>`).join("")}
-      <text x="605" y="${y + lines.length*62 + 12}" fill="#ff756b" font-size="30">runnerhorrors.com</text>
+      <text x="605" y="${y + lines.length*62 + 12}" fill="#92d9be" font-size="30">runnerhorrors.com</text>
     </g>
-    <text x="48" y="540" font-family="Arial,sans-serif" font-size="18" fill="#b3a5a2">Photo by slava · CC BY 2.0 · flickr.com/photos/slava/496607907</text>
+    <text x="48" y="540" font-family="Arial,sans-serif" font-size="18" fill="#a3aaa8">Photo by slava · CC BY 2.0 · flickr.com/photos/slava/496607907</text>
   </svg>`;
 }
 

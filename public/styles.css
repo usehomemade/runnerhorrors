@@ -1,6 +1,6 @@
 @font-face {
-  font-family: Griffy;
-  src: url('/fonts/griffy-latin-400-normal.woff2') format('woff2');
+  font-family: "Rubik Distressed";
+  src: url('/fonts/rubik-distressed-latin-400-normal.woff2') format('woff2');
   font-display: swap;
 }
 @font-face {
@@ -16,11 +16,11 @@
 }
 :root {
   color-scheme: dark;
-  --ink: #fcf5f3;
-  --link: #ff756b;
-  --muted: #b3a5a2;
-  background: #100d0d;
-  color: #d6cecc;
+  --ink: #f1f1eb;
+  --link: #92d9be;
+  --muted: #a3aaa8;
+  background: #101213;
+  color: #ced2d1;
   font: 16px/1.6 Inter, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -29,17 +29,17 @@ main { margin: clamp(24px,6vw,80px) auto; width: min(840px, 90%); overflow-wrap:
 h1, h2 { color: var(--ink); margin: 0; line-height: 1.24; text-wrap: pretty; letter-spacing: -.032em; font-weight: 650 }
 h1 { font-size: clamp(32px, 4vw, 40px); letter-spacing: -.05em }
 h2 { font-size: 21px }
-a, button { color: var(--link); text-underline-offset: .21em; text-decoration: underline; text-decoration-color: #904642; text-decoration-thickness: 1px }
+a, button { color: var(--link); text-underline-offset: .21em; text-decoration: underline; text-decoration-color: #4c7c6d; text-decoration-thickness: 1px }
 a:hover, button:hover { color: white; text-decoration-color: currentColor }
 button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0 }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 4px }
 .intro { container-type: inline-size }
-.intro h1 { font: 400 min(11.5cqw, 54px)/1.15 Griffy, serif; color: #ff554d; white-space: nowrap }
+.intro h1 { font: 400 min(10cqw, 48px)/1.15 "Rubik Distressed", sans-serif; letter-spacing: -.012em; color: #f1efe4; white-space: nowrap }
 .intro h1 span { font: .7em/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; vertical-align: .04em }
 header { display: grid; grid-template-columns: 1fr 39%; gap: 6%; align-items: center }
 .intro > p { margin: 14px 0; font-size: 18px; line-height: 1.5; letter-spacing: -.015em; text-wrap: pretty }
 .intro .byline { font-size: 15px; color: var(--muted) }
-.byline a { color: #efdddb; text-decoration-color: #886864; white-space: nowrap }
+.byline a { color: #dce1df; text-decoration-color: #646e6a; white-space: nowrap }
 .byline a:hover { color: white }
 nav { display: flex; gap: clamp(16px, 2.4vw, 24px); font-size: 14px; font-weight: 550; flex-wrap: wrap; row-gap: 0 }
 nav a, .actions > *, .back a, .meta a { display: inline-flex; align-items: center; min-height: 44px }
@@ -54,9 +54,9 @@ nav a, .actions > *, .back a, .meta a { display: inline-flex; align-items: cente
 .meme span:first-of-type { top: 4% }
 .meme span:last-of-type { bottom: 4% }
 .meme figcaption { font-size: 12px; text-align: end; position: absolute; inset-inline: 0; margin-top: 5px }
-.meme a { color: inherit; text-decoration-color: #785b59 }
+.meme a { color: inherit; text-decoration-color: #656d6a }
 ol { list-style: none; padding: 0; margin: 3rem 0 0 }
-li { padding: 25px 0 14px; border-top: 1px solid #3b2b29 }
+li { padding: 25px 0 14px; border-top: 1px solid #303534 }
 li p { margin: 8px 0 0; max-width: 77ch; text-wrap: pretty }
 li b, article b { color: var(--ink); font-size: .88em; margin-inline-end: 4px; font-weight: 600 }
 h2 a { color: inherit; text-decoration: none; display: block; padding-block: 9px; margin-block: -9px }
@@ -90,11 +90,11 @@ footer {
   padding-block: 22px 40px;
   font-size: 14px;
   color: var(--muted);
-  border-top: 1px solid #3b2b29;
+  border-top: 1px solid #303534;
 }
 .reading { padding-block-end: 10px }
 
-footer a { color: #e6d9d5; text-decoration-color: #785b59 }
+footer a { color: #dce1df; text-decoration-color: #656d6a }
 @media (max-width: 710px) {
   footer { max-width: 520px; text-wrap: balance }
 }

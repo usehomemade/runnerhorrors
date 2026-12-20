@@ -47,7 +47,7 @@ function head({ title, description, path: pagePath, og, imageAlt, type = 'websit
 <meta name="description" content="${esc(description)}">
 <link rel="alternate" type="application/rss+xml" title="Runner Horrors" href="${SITE}/rss.xml">
 <link rel="canonical" href="${esc(url)}">
-<meta name="theme-color" content="#100d0d">
+<meta name="theme-color" content="#101213">
 <meta name="color-scheme" content="dark">
 <meta property="og:site_name" content="${NAME}">
 <meta property="og:type" content="${type}">
