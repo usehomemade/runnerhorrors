@@ -113,7 +113,6 @@ export function ogSvg({ title, amount }) {
       ${lines.map((line,i) => `<text x="605" y="${y + 62*i}" fill="#f8f8f8" font-weight="700" font-size="49" letter-spacing="-1">${escapeXml(line)}</text>`).join("")}
       <text x="605" y="${y + lines.length*62 + 12}" fill="#92d9be" font-size="30">runnerhorrors.com</text>
     </g>
-    <text x="48" y="540" font-family="Arial,sans-serif" font-size="18" fill="#a3aaa8">Photo by slava · CC BY 2.0 · flickr.com/photos/slava/496607907</text>
   </svg>`;
 }
 

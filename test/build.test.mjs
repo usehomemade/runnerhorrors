@@ -195,7 +195,7 @@ test("external links and RSS open separately, internal navigation stays in the t
   const out = await mkdtemp(path.join(tmpdir(), "runner-links-"));
   t.after(() => rm(out, { recursive: true, force: true }));
   const { stories } = await build({ root: ROOT, out });
-  for (const file of ["index.html", "credits.html", "404.html", ...stories.map(s => `stories/${s.slug}/index.html`)]) {
+  for (const file of ["index.html", "404.html", ...stories.map(s => `stories/${s.slug}/index.html`)]) {
     const html = await readFile(path.join(out, file), "utf8");
     for (const [tag, href] of html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)) {
       const separate = /^https?:/.test(href) || href === "/rss.xml";

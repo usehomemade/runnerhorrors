@@ -68,7 +68,7 @@ function head({ title, description, path: pagePath, og, imageAlt, type = 'websit
 ${extra}${script ? '<script src="/app.js" defer></script>\n' : ''}</head>`;
 }
 
-const credit = `<footer>Inspired by <a href="https://serverlesshorrors.com/" target="_blank" rel="noopener">Serverless Horrors</a>, made by <a href="https://x.com/heyandras" target="_blank" rel="noopener">András</a>. · <a href="/credits">Photo credit</a></footer>`;
+const credit = `<footer>Inspired by <a href="https://serverlesshorrors.com/" target="_blank" rel="noopener">Serverless Horrors</a>, made by <a href="https://x.com/heyandras" target="_blank" rel="noopener">András</a>.</footer>`;
 
 function source(s) {
   return `<p class="meta">${esc(s.author)} · <time datetime="${esc(s.date)}">${fmtDate(s.date)}</time> <a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">Original post on ${esc(s.source)} ↗</a></p>`;

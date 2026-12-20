@@ -39,7 +39,3 @@ npx wrangler pages deploy dist --project-name runnerhorrors --branch main
 [Mobile home](.github/previews/mobile.png) · [Story page](.github/previews/story.png) · [Example social card](https://runnerhorrors.com/og/hobby-projects.png)
 
 ![Desktop homepage](.github/previews/desktop.png)
-
-## Photo credit
-
-[Cat keyboard](https://www.flickr.com/photos/slava/496607907/) by slava, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cat_keyboard.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The homepage overlays an original caption. Social previews resize the photograph alongside the story title.
