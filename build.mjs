@@ -108,17 +108,18 @@ export function ogSvg({ title, amount }) {
   const y = 282 - (lines.length - 1) * 31;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
     <title>Runner Horrors · ${escapeXml(title)} ${escapeXml(amount || "")}</title>
-    <rect width="1200" height="630" fill="#0e0e0e"/>
+    <rect width="1200" height="630" fill="#101014"/>
     <g font-family="Helvetica Neue,Arial,sans-serif">
-      ${lines.map((line,i) => `<text x="605" y="${y + 62*i}" fill="#f8f8f8" font-weight="700" font-size="52" letter-spacing="-1">${escapeXml(line)}</text>`).join("")}
-      <text x="605" y="${y + lines.length*62 + 12}" fill="#ffbf65" font-size="30">runnerhorrors.com</text>
+      ${lines.map((line,i) => `<text x="605" y="${y + 62*i}" fill="#f8f8f8" font-weight="700" font-size="49" letter-spacing="-1">${escapeXml(line)}</text>`).join("")}
+      <text x="605" y="${y + lines.length*62 + 12}" fill="#b2b1ff" font-size="30">runnerhorrors.com</text>
     </g>
+    <text x="48" y="540" font-family="Arial,sans-serif" font-size="18" fill="#adadb7">Photo by slava · CC BY 2.0 · flickr.com/photos/slava/496607907</text>
   </svg>`;
 }
 
 async function renderOg(svg, file, logo) {
   const card = sharp(Buffer.from(svg));
-  if (logo) card.composite([{ input: logo, left: 48, top: 145 }]);
+  if (logo) card.composite([{ input: logo, left: 48, top: 124 }]);
   await card.png().toFile(file);
 }
 
@@ -193,8 +194,16 @@ export async function build({
 
   await writeFile(path.join(out, "index.html"), assertHtml(await site.home(stories), "home()"));
   await mkdir(path.join(out, "og"), { recursive: true });
-  const mascot = path.join(publicDir, "runner.webp");
-  const logo = await exists(mascot) ? await sharp(mascot).resize(510, 340).png().toBuffer() : null;
+  const mascot = path.join(publicDir, "keyboard-cat.jpg");
+  const caption = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="510" height="383">
+    <g font-family="Impact,Arial Narrow,sans-serif" font-weight="bold" font-size="46" text-anchor="middle" fill="white" stroke="black" stroke-width="5" paint-order="stroke fill">
+      <text x="255" y="58">I FIXED UR TYPO</text>
+      <text x="255" y="360">THAT’LL BE $2,000</text>
+    </g>
+  </svg>`);
+  const logo = await exists(mascot)
+    ? await sharp(mascot).resize(510,383).composite([{input:caption}]).png().toBuffer()
+    : null;
   await renderOg(ogSvg({title: "Runner Horrors"}), path.join(out, "og", "home.png"), logo);
 
   for (const item of stories) {

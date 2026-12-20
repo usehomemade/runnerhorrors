@@ -63,18 +63,18 @@ function head({ title, description, path: pagePath, og, imageAlt, type = 'websit
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${esc(img)}">
 <meta name="twitter:image:alt" content="${esc(imageAlt)}">
-<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 ${extra}${script ? '<script src="/app.js" defer></script>\n' : ''}</head>`;
 }
 
 function source(s) {
-  return `<p class="meta">${esc(s.author)} · <time datetime="${esc(s.date)}">${fmtDate(s.date)}</time> · <a href="${esc(safeUrl(s.url))}">Original post on ${esc(s.source)} ↗</a></p>`;
+  return `<p class="meta">${esc(s.author)} · <time datetime="${esc(s.date)}">${fmtDate(s.date)}</time> <a href="${esc(safeUrl(s.url))}">Original post on ${esc(s.source)} ↗</a></p>`;
 }
 
 function item(s) {
   return `<li>
-    <h2><a href="${slugPath(s)}">${esc(s.title)}</a></h2>
+    <h2><a href="${slugPath(s)}">${esc(s.title).replace(/\$[0-9][0-9,.]*/g, match => `<span>${match}</span>`)}</a></h2>
     <p><b>TL;DR</b> ${esc(s.summary)}</p>
     ${source(s)}
   </li>`;
@@ -109,21 +109,30 @@ export function home(stories) {
     description: desc,
     path: '/',
     og: 'home',
-    imageAlt: "Runner Horrors. A skeleton running with a laptop and a long receipt.",
+    imageAlt: "Runner Horrors. A kitten typing on a keyboard. I fixed ur typo. That’ll be $2,000.",
     extra: `<script type="application/ld+json">${ld}</script>\n`,
   })}
 <body>
 <main>
 <header>
-  <img src="/runner.webp" width="900" height="600" alt="A skeleton sprinting with a laptop and a long receipt">
-  <div>
+  <div class="intro">
     <h1>Runner Horrors</h1>
-    <p>Real stories from developers who got a nasty surprise on their CI bill.</p>
-    <p>Made by <a href="${X_URL}">Tunç</a>, who also builds <a href="${HOMEMADE}">Homemade</a>, <a href="https://smilecv.com">SmileCV</a>, <a href="https://progressplus.app">Progress+</a> and <a href="https://ghosthand.homemade.dev">Ghosthand</a>.</p>
-    <p><strong>Got a horror story?</strong><br>
-    <a href="${X_URL}">Message me on X</a> or <a href="${PR_URL}">open a PR</a>.</p>
-    <a class="meta" href="/rss.xml">RSS</a>
+    <p>I collect CI bills that made developers double-check the decimal point.</p>
+    <p class="byline">I’m <a href="${X_URL}">Tunç</a>. I build <a href="${HOMEMADE}">Homemade</a>, <a href="https://smilecv.com">SmileCV</a>, <a href="https://progressplus.app">Progress+</a> and <a href="https://ghosthand.homemade.dev">Ghosthand</a>.</p>
+    <nav aria-label="Submit a story or subscribe">
+      <a href="${X_URL}">Send me a story on X</a>
+      <a href="${PR_URL}">Open a PR</a>
+      <a href="/rss.xml">RSS</a>
+    </nav>
   </div>
+  <figure class="meme">
+    <div>
+      <img src="/keyboard-cat.jpg" width="800" height="600" alt="A tiny kitten typing on a keyboard">
+      <span>I FIXED UR TYPO</span>
+      <span>THAT’LL BE $2,000</span>
+    </div>
+    <figcaption>Photo by <a href="https://www.flickr.com/photos/slava/496607907/">slava</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption>
+  </figure>
 </header>
 <ol class="list">
 ${list.map(item).join('\n')}
@@ -187,7 +196,7 @@ export function story(itemIn) {
     description: s.summary,
     path: pagePath,
     og: encodeURIComponent(String(s.slug || '')),
-    imageAlt: `${s.title}. A skeleton running with a laptop.`,
+    imageAlt: `${s.title}. A kitten typing on a keyboard. I fixed ur typo. That’ll be $2,000.`,
     type: 'article',
     extra: `<script type="application/ld+json">${ld}</script>\n`,
     script: true,
