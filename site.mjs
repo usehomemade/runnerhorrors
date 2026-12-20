@@ -68,6 +68,8 @@ function head({ title, description, path: pagePath, og, imageAlt, type = 'websit
 ${extra}${script ? '<script src="/app.js" defer></script>\n' : ''}</head>`;
 }
 
+const credit = `<footer>Inspired by <a href="https://serverlesshorrors.com/">Serverless Horrors</a>, made by <a href="https://x.com/heyandras">András</a>.</footer>`;
+
 function source(s) {
   return `<p class="meta">${esc(s.author)} · <time datetime="${esc(s.date)}">${fmtDate(s.date)}</time> <a href="${esc(safeUrl(s.url))}">Original post on ${esc(s.source)} ↗</a></p>`;
 }
@@ -139,6 +141,7 @@ ${list.map(item).join('\n')}
 </ol>
 
 </main>
+${credit}
 </body>
 </html>
 `;
@@ -214,6 +217,7 @@ ${body.map((p) => `  <p>${esc(p)}</p>`).join('\n')}
 </article>
 
 </main>
+${credit}
 </body>
 </html>`;
 }

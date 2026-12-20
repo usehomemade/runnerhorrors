@@ -75,3 +75,18 @@ figcaption { margin-top: .5rem }
   .meta { line-height: 1.4; margin-top: 6px }
   .meta a { display: block; line-height: 44px; width: fit-content; margin-inline-start: 0 }
 }
+main { margin-block-end: 0 }
+footer {
+  width: min(840px, 90%);
+  margin: 0 auto;
+  padding-block: 22px 40px;
+  font-size: 14px;
+  color: var(--muted);
+  border-top: 1px solid #33333c;
+}
+.reading { padding-block-end: 10px }
+.reading + footer { max-width: 680px }
+footer a { color: #dedee7; text-decoration-color: #676771 }
+@media (max-width: 710px) {
+  footer { max-width: 520px; text-wrap: balance }
+}

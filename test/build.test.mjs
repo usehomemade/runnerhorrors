@@ -183,7 +183,7 @@ test("every page links to the feed and credits its source", async (t) => {
       assert.ok(html.includes('type="application/rss+xml"'));
       assert.ok(html.includes(escapeXml(story.url)));
       assert.ok(html.includes('TL;DR'));
-      assert.ok(!html.includes("<footer"));
+      assert.ok(html.includes('href="https://serverlesshorrors.com/"'));
       JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
     }
     const screenshot = "/sources/" + story.slug + ".png";
