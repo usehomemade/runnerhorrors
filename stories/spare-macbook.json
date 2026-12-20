@@ -1,0 +1,13 @@
+{
+  "title": "Skcript’s CI bill tripled. A spare MacBook took over.",
+  "amount": "$93.25",
+  "author": "Karthik Kamalakannan",
+  "source": "Skcript",
+  "url": "https://www.skcript.com/blog/we-turned-a-spare-macbook-air-into-our-ci",
+  "date": "2026-10-28",
+  "summary": "Skcript spent $93.25 on hosted runners in 26 days. Keeping caches around between jobs accounted for 83% of it.",
+  "body": [
+    "The bill tripled when Skcript added tests to every repository. The team moved jobs to a Linux VM on an office MacBook Air with 8 GB of memory.",
+    "One 41-second health check had a separate problem. GitHub rounded each run up to a minute. At 96 runs a day, that check alone could use up the free plan’s 2,000 minutes. Now it runs once after each successful deploy."
+  ]
+}

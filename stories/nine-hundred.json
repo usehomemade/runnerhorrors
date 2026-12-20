@@ -1,0 +1,13 @@
+{
+  "title": "Sanju’s team was paying $900 a month for CI",
+  "amount": "$900",
+  "author": "Sanju (@spikeysanju)",
+  "source": "X",
+  "url": "https://x.com/spikeysanju/status/2106273252846997623",
+  "date": "2026-10-03",
+  "summary": "When Jan Wilmake posted about a $380 monthly GitHub CI bill, Sanju replied that his team was already paying $900 a month.",
+  "body": [
+    "Jan had cut back on tests after coding agents started pushing changes around 300 times a day. His team moved the full suite to nightly runs and release PRs.",
+    "Sanju shared his team’s monthly spend in a reply. He didn’t say how many builds they ran or whether they tried Jan’s fix."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Buttondown spent $40 a month just on linting",
+  "amount": "$300",
+  "author": "Justin Duke",
+  "source": "Applied Cartography",
+  "url": "https://www.jmduke.com/posts/how-i-saved-100.html",
+  "date": "2026-03-07",
+  "summary": "Buttondown’s January CI bill hit $300. Checking branch code for lint errors cost more than running the backend tests on main.",
+  "body": [
+    "Buttondown merged about 20 pull requests a day. Branch lint checks cost $40 in January. Backend tests on main cost $30.",
+    "Justin wanted to keep paying for eight cores when the backend tests needed Postgres and could use the extra speed. For lighter work, he set up a self-hosted runner. It showed up in GitHub Actions in about 15 minutes."
+  ]
+}

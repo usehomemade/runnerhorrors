@@ -53,8 +53,6 @@ nav a, .actions > *, .back a, .meta a { display: inline-flex; align-items: cente
 }
 .meme span:first-of-type { top: 4% }
 .meme span:last-of-type { bottom: 4% }
-.meme figcaption { font-size: 12px; text-align: end; position: absolute; inset-inline: 0; margin-top: 5px }
-.meme a { color: inherit; text-decoration-color: #656d6a }
 ol { list-style: none; padding: 0; margin: 3rem 0 0 }
 li { padding: 25px 0 14px; border-top: 1px solid #303534 }
 li p { margin: 8px 0 0; max-width: 77ch; text-wrap: pretty }

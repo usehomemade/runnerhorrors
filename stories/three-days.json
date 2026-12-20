@@ -1,0 +1,13 @@
+{
+  "title": "Three days of tests used 93% of a month’s Actions minutes",
+  "amount": "$0",
+  "author": "星影 (@unsoluble_sugar)",
+  "source": "Zenn",
+  "url": "https://zenn.dev/unsoluble_sugar/articles/github-actions-e2e-free-tier?locale=en",
+  "date": "2026-09-05",
+  "summary": "A collection of browser games used 2,777 of its 3,000 free minutes in three days. The bill was still $0.",
+  "body": [
+    "More than 50 pull requests landed over three days. Playwright ran desktop and mobile tests on each PR and again after the merge.",
+    "Splitting the tests six ways shortened the wait, but GitHub counted time on every runner. Those 139 workflow runs started 514 jobs. The developer’s first recommendation was to run browser tests locally and leave lint and unit tests in CI."
+  ]
+}

@@ -190,3 +190,17 @@ test("every page links to the feed and credits its source", async (t) => {
     assert.equal(page.includes('src="' + screenshot + '"'), existsSync(path.join(out, screenshot)));
   }
 });
+
+test("external links and RSS open separately, internal navigation stays in the tab", async (t) => {
+  const out = await mkdtemp(path.join(tmpdir(), "runner-links-"));
+  t.after(() => rm(out, { recursive: true, force: true }));
+  const { stories } = await build({ root: ROOT, out });
+  for (const file of ["index.html", "credits.html", "404.html", ...stories.map(s => `stories/${s.slug}/index.html`)]) {
+    const html = await readFile(path.join(out, file), "utf8");
+    for (const [tag, href] of html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)) {
+      const separate = /^https?:/.test(href) || href === "/rss.xml";
+      assert.equal(tag.includes('target="_blank"'), separate, file + " " + href);
+      if (separate) assert.match(tag, /rel="noopener"/);
+    }
+  }
+});

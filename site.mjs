@@ -68,10 +68,10 @@ function head({ title, description, path: pagePath, og, imageAlt, type = 'websit
 ${extra}${script ? '<script src="/app.js" defer></script>\n' : ''}</head>`;
 }
 
-const credit = `<footer>Inspired by <a href="https://serverlesshorrors.com/">Serverless Horrors</a>, made by <a href="https://x.com/heyandras">András</a>.</footer>`;
+const credit = `<footer>Inspired by <a href="https://serverlesshorrors.com/" target="_blank" rel="noopener">Serverless Horrors</a>, made by <a href="https://x.com/heyandras" target="_blank" rel="noopener">András</a>. · <a href="/credits">Photo credit</a></footer>`;
 
 function source(s) {
-  return `<p class="meta">${esc(s.author)} · <time datetime="${esc(s.date)}">${fmtDate(s.date)}</time> <a href="${esc(safeUrl(s.url))}">Original post on ${esc(s.source)} ↗</a></p>`;
+  return `<p class="meta">${esc(s.author)} · <time datetime="${esc(s.date)}">${fmtDate(s.date)}</time> <a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">Original post on ${esc(s.source)} ↗</a></p>`;
 }
 
 function item(s) {
@@ -120,11 +120,11 @@ export function home(stories) {
   <div class="intro">
     <h1>Runner Horrors <span>🏃‍➡️💀</span></h1>
     <p>I collect CI bills that made developers double-check the decimal point.</p>
-    <p class="byline">I’m <a href="${X_URL}">Tunç</a>. I build <a href="${HOMEMADE}">Homemade</a>, <a href="https://smilecv.com">SmileCV</a>, <a href="https://progressplus.app">Progress+</a> and <a href="https://ghosthand.homemade.dev">Ghosthand</a>.</p>
+    <p class="byline">I’m <a href="${X_URL}" target="_blank" rel="noopener">Tunç</a>. I build <a href="${HOMEMADE}" target="_blank" rel="noopener">Homemade</a>, <a href="https://smilecv.com" target="_blank" rel="noopener">SmileCV</a>, <a href="https://progressplus.app" target="_blank" rel="noopener">Progress+</a> and <a href="https://ghosthand.homemade.dev" target="_blank" rel="noopener">Ghosthand</a>.</p>
     <nav aria-label="Submit a story or subscribe">
-      <a href="${X_URL}">Send me a story on X</a>
-      <a href="${PR_URL}">Open a PR</a>
-      <a href="/rss.xml">RSS</a>
+      <a href="${X_URL}" target="_blank" rel="noopener">Send me a story on X</a>
+      <a href="${PR_URL}" target="_blank" rel="noopener">Open a PR</a>
+      <a href="/rss.xml" target="_blank" rel="noopener">RSS</a>
     </nav>
   </div>
   <figure class="meme">
@@ -133,7 +133,6 @@ export function home(stories) {
       <span>I FIXED UR TYPO</span>
       <span>THAT’LL BE $2,000</span>
     </div>
-    <figcaption>Photo by <a href="https://www.flickr.com/photos/slava/496607907/">slava</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption>
   </figure>
 </header>
 <ol class="list">
@@ -166,7 +165,7 @@ function screenshot(s, src) {
   const alt = `Screenshot of the original ${s.source} post by ${s.author}: ${s.title}`;
   return `<figure>
   <a href="${img}"><img src="${img}" alt="${esc(alt)}"${size ? ` width="${size.w}" height="${size.h}"` : ''} decoding="async"></a>
-  <figcaption>Screenshot from <a href="${esc(src)}">${esc(s.author)} on ${esc(s.source)}</a></figcaption>
+  <figcaption>Screenshot from <a href="${esc(src)}" target="_blank" rel="noopener">${esc(s.author)} on ${esc(s.source)}</a></figcaption>
 </figure>`;
 }
 
@@ -213,7 +212,7 @@ export function story(itemIn) {
   <p><b>TL;DR</b> ${esc(s.summary)}</p>
   ${screenshot(s, src)}
 ${body.map((p) => `  <p>${esc(p)}</p>`).join('\n')}
-  <p class="actions"><button type="button" data-copy="${esc(url)}" aria-live="polite">Copy link</button> · <a href="https://x.com/intent/post?text=${encodeURIComponent(s.title)}&amp;url=${encodeURIComponent(url)}">Share on X</a></p>
+  <p class="actions"><button type="button" data-copy="${esc(url)}" aria-live="polite">Copy link</button> · <a href="https://x.com/intent/post?text=${encodeURIComponent(s.title)}&amp;url=${encodeURIComponent(url)}" target="_blank" rel="noopener">Share on X</a></p>
 </article>
 </main>
 </body>
