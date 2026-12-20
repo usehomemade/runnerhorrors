@@ -33,3 +33,9 @@ The site uses Cloudflare Pages direct upload. After reviewing and merging change
 ```sh
 npx wrangler pages deploy dist --project-name runnerhorrors --branch main
 ```
+
+## Preview
+
+[Mobile home](.github/previews/mobile.png) · [Story page](.github/previews/story.png) · [Example social card](https://runnerhorrors.com/og/hobby-projects.png)
+
+![Desktop homepage](.github/previews/desktop.png)
