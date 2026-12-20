@@ -16,11 +16,11 @@
 }
 :root {
   color-scheme: dark;
-  --ink: #f1f1eb;
-  --link: #92d9be;
-  --muted: #a3aaa8;
-  background: #101213;
-  color: #ced2d1;
+  --ink: #f3ece6;
+  --link: #ff4249;
+  --muted: #b8aaa5;
+  background: #151212;
+  color: #d9d2c6;
   font: 16px/1.6 Inter, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -29,17 +29,17 @@ main { margin: clamp(24px,6vw,80px) auto; width: min(840px, 90%); overflow-wrap:
 h1, h2 { color: var(--ink); margin: 0; line-height: 1.24; text-wrap: pretty; letter-spacing: -.032em; font-weight: 650 }
 h1 { font-size: clamp(32px, 4vw, 40px); letter-spacing: -.05em }
 h2 { font-size: 21px }
-a, button { color: var(--link); text-underline-offset: .21em; text-decoration: underline; text-decoration-color: #4c7c6d; text-decoration-thickness: 1px }
+a, button { color: var(--link); text-underline-offset: .21em; text-decoration: underline; text-decoration-color: #923438; text-decoration-thickness: 1px }
 a:hover, button:hover { color: white; text-decoration-color: currentColor }
 button { font: inherit; cursor: pointer; border: 0; background: none; padding: 0 }
 :focus-visible { outline: 2px solid var(--link); outline-offset: 4px }
 .intro { container-type: inline-size }
-.intro h1 { font: 400 min(10cqw, 48px)/1.15 "Rubik Distressed", sans-serif; letter-spacing: -.012em; color: #f1efe4; white-space: nowrap }
+.intro h1 { font: 400 min(10cqw, 48px)/1.15 "Rubik Distressed", sans-serif; letter-spacing: -.012em; color: #efe7e2; white-space: nowrap }
 .intro h1 span { font: .7em/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; vertical-align: .04em }
 header { display: grid; grid-template-columns: 1fr 39%; gap: 6%; align-items: center }
 .intro > p { margin: 14px 0; font-size: 18px; line-height: 1.5; letter-spacing: -.015em; text-wrap: pretty }
 .intro .byline { font-size: 15px; color: var(--muted) }
-.byline a { color: #dce1df; text-decoration-color: #646e6a; white-space: nowrap }
+.byline a { color: #ece6df; text-decoration-color: #786361; white-space: nowrap }
 .byline a:hover { color: white }
 nav { display: flex; gap: clamp(16px, 2.4vw, 24px); font-size: 14px; font-weight: 550; flex-wrap: wrap; row-gap: 0 }
 nav a, .actions > *, .back a, .meta a { display: inline-flex; align-items: center; min-height: 44px }
@@ -54,7 +54,7 @@ nav a, .actions > *, .back a, .meta a { display: inline-flex; align-items: cente
 .meme span:first-of-type { top: 4% }
 .meme span:last-of-type { bottom: 4% }
 ol { list-style: none; padding: 0; margin: 3rem 0 0 }
-li { padding: 25px 0 14px; border-top: 1px solid #303534 }
+li { padding: 25px 0 14px; border-top: 1px solid #3b3032 }
 li p { margin: 8px 0 0; max-width: 77ch; text-wrap: pretty }
 li b, article b { color: var(--ink); font-size: .88em; margin-inline-end: 4px; font-weight: 600 }
 h2 a { color: inherit; text-decoration: none; display: block; padding-block: 9px; margin-block: -9px }
@@ -88,11 +88,11 @@ footer {
   padding-block: 22px 40px;
   font-size: 14px;
   color: var(--muted);
-  border-top: 1px solid #303534;
+  border-top: 1px solid #3b3032;
 }
 .reading { padding-block-end: 10px }
 
-footer a { color: #dce1df; text-decoration-color: #656d6a }
+footer a { color: #ece6df; text-decoration-color: #786361 }
 @media (max-width: 710px) {
   footer { max-width: 520px; text-wrap: balance }
 }
@@ -108,3 +108,32 @@ footer a { color: #dce1df; text-decoration-color: #656d6a }
 .topics a { display: flex; justify-content: space-between; padding: 14px 0; text-decoration: none }
 .topics span { color: var(--muted); font-variant-numeric: tabular-nums }
 .archive { padding-bottom: 3rem }
+
+.blood-drop {
+  position: fixed;
+  top: -20px;
+  pointer-events: none;
+  width: clamp(6px, .85vw, 11px);
+  aspect-ratio: 1 / 1.65;
+  border-radius: 50% 50% 48% 48% / 75% 75% 30% 30%;
+  background: radial-gradient(ellipse at 32% 65%, #ff6868, #e6141d 18%, #920308 58%, #580004);
+  animation: fall cubic-bezier(.42,0,.8,.55) forwards;
+}
+.blood-drop::before {
+  content: "";
+  position: absolute;
+  bottom: 76%;
+  left: 30%;
+  width: 40%;
+  height: 12vh;
+  background: linear-gradient(transparent, #80000688 70%, #920308);
+  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+}
+@keyframes fall {
+  from { transform: translateY(0) }
+  82% { opacity: 1 }
+  to { transform: translateY(calc(112vh + 30px)); opacity: 0 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blood-drop { display: none; animation: none }
+}

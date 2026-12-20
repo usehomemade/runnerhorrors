@@ -36,7 +36,7 @@ export function totals(stories) {
 
 const byDate = (list) => [...(list || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
-function head({ title, description, path: pagePath, og, imageAlt, type = 'website', extra = '', script = false }) {
+function head({ title, description, path: pagePath, og, imageAlt, type = 'website', extra = '' }) {
   const url = SITE + pagePath;
   const img = `${SITE}/og/${og}.png`;
   return `<!doctype html>
@@ -48,7 +48,7 @@ function head({ title, description, path: pagePath, og, imageAlt, type = 'websit
 <meta name="description" content="${esc(description)}">
 <link rel="alternate" type="application/rss+xml" title="Runner Horrors" href="${SITE}/rss.xml">
 <link rel="canonical" href="${esc(url)}">
-<meta name="theme-color" content="#101213">
+<meta name="theme-color" content="#151212">
 <meta name="color-scheme" content="dark">
 <meta property="og:site_name" content="${NAME}">
 <meta property="og:type" content="${type}">
@@ -66,7 +66,8 @@ function head({ title, description, path: pagePath, og, imageAlt, type = 'websit
 <meta name="twitter:image:alt" content="${esc(imageAlt)}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
-${extra}${script ? '<script src="/app.js" defer></script>\n' : ''}</head>`;
+${extra}<script src="/app.js" defer></script>
+</head>`;
 }
 
 const credit = `<footer>Inspired by <a href="https://serverlesshorrors.com/" target="_blank" rel="noopener">Serverless Horrors</a>, made by <a href="https://x.com/heyandras" target="_blank" rel="noopener">András</a>.</footer>`;
@@ -204,7 +205,6 @@ export function story(itemIn) {
     imageAlt: `${s.title}. A kitten typing on a keyboard. I fixed ur typo. That’ll be $2,000.`,
     type: 'article',
     extra: `<script type="application/ld+json">${ld}</script>\n`,
-    script: true,
   })}
 <body>
 <main class="reading">
